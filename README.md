@@ -1,6 +1,8 @@
 # CareGuard
 
-AI-assisted aged-care monitoring dashboard. Next.js 15, React 19, MySQL 8.
+CareGuard is an aged-care monitoring dashboard designed for the University of Sydney’s SOFT3888: Computer Science Capstone Project, featuring sleep monitoring and IMU-based activity visualisation.
+
+Built with Next.js 15, React 19, and MySQL 8.
 
 ## Local setup
 
@@ -51,14 +53,6 @@ Routine design references: [NIA: Sleep and Older Adults](https://www.nia.nih.gov
 Historic public data exports were moved out of `public`; sleep processing now writes private exports. Importing data requires an owner email, even for an operator. `npm run test:rbac` runs two-account HTTP isolation checks against the same temporary server used by `test:auth`.
 
 All activity timelines, report day/month boundaries and sleep-session clocks use Asia/Shanghai (UTC+8); database instants remain UTC. Demo v2 uses approximately 21:30–22:00 bedtime, 06:15–06:45 wake time, 15-minute sleep latency, two brief overnight awakenings and a 25–40 minute nap starting about 12:55–13:10. The sleep report and minute-level motion derive from the same deterministic day schedules. Re-seeding replaces only the account's v1/v2 demo records in a transaction and preserves other sources. Run `npm run test:routine` for local-midnight, month-boundary, nap and sleep-report consistency regression tests.
-
-## IMU functional score
-
-The motion report Overview calculates `100 × (1 − mean(valid deficits))` following the supplied reference's scoring discussion (pp. 12–13). This is a reference-informed engineering implementation, not a validated clinical prediction model. Each metric requires all 30 valid days immediately preceding the scored date; the scored date must be complete in Beijing time. Missing, duplicate-protocol and zero-baseline metrics are excluded. A composite needs at least three valid measures. Activity alone never becomes a movement-quality score.
-
-Inputs: gait speed (measured, or derived step length / step time), stride-time CV, turning stability score, sway RMS and daily steps. Each is compared with its own baseline mean. Only deterioration contributes. The reference does not specify a complete normalization curve: the explicit project calibration is piecewise linear from 0% deterioration → 0 deficit, 30% → 0.7, 50% or more → 1. This unvalidated calibration is disclosed in the card details. Bands use non-diagnostic deviation labels at 90, 70 and 40. Confirmed, explicitly typed `fall`/`near_fall` events contribute a deficit of 1 and an independent visible event flag; heuristic event scores do not count as confirmed falls. Sit-to-stand smoothness, symmetry and transition quality are not invented from event counts.
-
-The score endpoint is `/api/imu-score?date=YYYY-MM-DD`; it always derives identity and owner scope from the authenticated session, ignores caller-supplied identity, and sends `Cache-Control: private, no-store`. Synthetic underlying measurements remain labelled. Run `npm run test:imu-score`.
 
 ## Interface languages
 
