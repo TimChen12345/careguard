@@ -1,0 +1,87 @@
+node_modules/
+dist/
+.next/
+.next-dev/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Ignore the processed data
+sleep_data/data/processed/
+Data/Simulation/sleep_data/data/processed/
+
+# Ignore generated/cache artifacts in relocated data directories
+Data/**/__pycache__/
+Training_Model/**/__pycache__/
+feature_index/**/__pycache__/
+Data/**/__MACOSX/
+
+# Generated frontend sleep data
+public/data/*
+!public/data/generated_imu_opensim_moco_august_2026.csv
+imu_data/imu_chest_data.csv
+Data/Simulation/imu_data/imu_chest_data.csv
+DEMO
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local stride experiment history; current V3 data and results remain tracked.
+/Training_Model/Stride variability/backups/
+/Training_Model/Stride variability/baseline_demo/
+/Data/Simulation/imu_data/opensim_moco/30day/stride_variability/timing_variation_v2/
+
+# Generated sway plots and prediction examples
+/Training_Model/Postural sway/results/*.png
+/Training_Model/Postural sway/results/*predictions*.csv
+/Training_Model/Postural sway/results/*.quality.json
+/Training_Model/Postural sway/results/ml_*/example_*
+
+!database/README.md
+
+/Data/legacy_frontend_exports/
+/Data/Simulation/sleep_data/data/private_exports/
+
+# Local environments and generated validation output
+.venv*/
+test-results/
+
+# Private sensor datasets, experiment outputs and trained binary models
+/.vscode/
+*.sql.gz
+*.dump
+*.sqlite*
+*.pem
+*.key
+
+/Data/**
+!/Data/**/
+!/Data/**/*.py
+!/Data/**/*.mjs
+!/Data/**/README.md
+!/Data/**/requirements*.txt
+
+/Training_Model/**
+!/Training_Model/**/
+!/Training_Model/**/*.py
+!/Training_Model/**/*.mjs
+!/Training_Model/**/README.md
+!/Training_Model/**/requirements*.txt
+
+/feature_index/**
+!/feature_index/**/
+!/feature_index/**/*.py
+!/feature_index/**/*.mjs
+!/feature_index/**/README.md
+!/feature_index/**/requirements*.txt
+
+/sleep_data/**
+!/sleep_data/**/
+!/sleep_data/**/*.py
+!/sleep_data/**/*.mjs
+!/sleep_data/**/README.md
+!/sleep_data/**/requirements*.txt

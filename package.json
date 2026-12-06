@@ -1,0 +1,42 @@
+{
+  "name": "careguard",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test:inactivity": "node --test tests/inactivityData.test.js tests/inactivityDataAdapter.test.js tests/inactivityDisplay.test.js",
+    "test:stride-display": "node --test tests/strideVariabilityDisplay.test.js",
+    "test:november-motion": "node --test tests/novemberMotionSummary.test.js",
+    "test:acceptance-ui": "vitest run tests/acceptance",
+    "test:acceptance": "npm run test:acceptance-ui && npm run test:inactivity && npm run test:stride-display && npm run test:november-motion",
+    "test:all": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-all-tests.ps1",
+    "seed:admin": "node --env-file=.env scripts/seed-admin.mjs",
+    "generate:imu": "node Data/Simulation/imu_data/generate_monthly_imu.mjs",
+    "generate:imu:opensim": "python3 Data/Simulation/imu_data/opensim_moco/generate_opensim_moco.py",
+    "db:init": "node --env-file=.env scripts/init-db.mjs",
+    "db:import": "node --env-file=.env scripts/import-data.mjs",
+    "password:reset": "node --env-file=.env scripts/reset-password.mjs",
+    "test:database": "node --env-file=.env --test tests/mysql.integration.test.mjs",
+    "test:auth": "node --env-file=.env --test tests/auth.integration.test.mjs",
+    "db:seed-demo": "node --env-file=.env scripts/seed-demo.mjs",
+    "test:rbac": "node --env-file=.env --test tests/rbac.integration.test.mjs",
+    "test:routine": "node --test tests/routine.test.mjs",
+    "test:imu-score": "node --test tests/imu-score.test.mjs"
+  },
+  "dependencies": {
+    "next": "^15.5.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "mysql2": "^3.15.3"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@vitest/coverage-v8": "^5.1.0",
+    "c8": "^12.0.0",
+    "jsdom": "26.1.0",
+    "vitest": "^5.0.0"
+  }
+}
